@@ -25,11 +25,14 @@ codegen-units = 1
 lto = "thin"
 
 [dependencies]
+# must be compatible with duckdb
+arrow-ipc = { version = "56.2.0", features = ["lz4", "zstd"] }
 chrono = { version = "0.4", features = [ "std" ], default-features = false }
-duckdb = { version = "1.4.4", features = ["polars"] }
+duckdb = { version = "1.4.4", features = ["polars", "appender-arrow", "vtab-arrow", "bundled"] }
 nu-plugin = "0.111.0"
 nu-protocol = "0.111.0"
 nu_plugin_polars = "0.111.0"
+polars-core = { version = "0.52.0" }
 
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = [ "env-filter" ] }

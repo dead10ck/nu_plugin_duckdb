@@ -6,5 +6,20 @@ pub mod commands {
 }
 
 pub mod flags {
-    pub const PATH: &str = "path";
+    pub mod path {
+        use nu_protocol::SyntaxShape;
+
+        pub const NAME: &str = "path";
+        pub const DESC: &str = "Table name";
+        pub const SHAPE: SyntaxShape = SyntaxShape::Filepath;
+    }
+
+    pub mod table {
+        use nu_protocol::SyntaxShape;
+
+        pub const NAME: &str = "table";
+        pub const SHORT: Option<char> = Some('t');
+        pub const DESC: &str = "Table name";
+        pub const SHAPE: SyntaxShape = SyntaxShape::String;
+    }
 }
