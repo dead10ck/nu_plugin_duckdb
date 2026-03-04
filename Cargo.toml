@@ -1,0 +1,38 @@
+[package]
+name = "nu_plugin_duckdb"
+version = "1.0.0-alpha.1"
+authors = ["Skyler Hawthorne <skyler@dead10ck.dev>"]
+description = "A Nushell plug-in to work with DuckDB databases"
+
+repository = "https://github.com/dead10ck/nu_plugin_duckdb"
+edition = "2024"
+license = "MPL-2.0"
+readme = "README.md"
+keywords = ["nu", "nushell", "plugin", "duckdb", "database"]
+categories = ["command-line-utilities"]
+exclude = [ ".github/" ]
+
+[package.metadata.release]
+allow-branch = [ "main" ]
+pre-release-hook = [ "./pre-release" ]
+
+[[bin]]
+name = "nu_plugin_duckdb"
+bench = false
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+
+[dependencies]
+chrono = { version = "0.4", features = [ "std" ], default-features = false }
+duckdb = { version = "1.4.4", features = ["polars"] }
+nu-plugin = "0.111.0"
+nu-protocol = "0.111.0"
+nu_plugin_polars = "0.111.0"
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = [ "env-filter" ] }
+
+[dev-dependencies]
+nu-plugin-test-support = "0.111.0"
